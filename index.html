@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional WeatherNow</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <h1 class="bounce">🌍 WeatherNow</h1>
+            <p>Loading your professional dashboard...</p>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer" style="display: none;">
+        <header class="app-header">
+            <h1>⛅ WeatherNow Dashboard</h1>
+            <p>Real-time weather data & forecasts</p>
+        </header>
+        
+        <section class="search-section">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="cityInput" placeholder="Enter city name (e.g., London, Tokyo)...">
+                <button id="searchBtn">Search 🚀</button>
+            </div>
+            <div id="validationMsg" class="error-text"></div>
+        </section>
+
+        <div id="errorBanner" class="error-banner hidden">
+            <p id="errorText">⚠️ An error occurred.</p>
+            <button onclick="location.reload()" class="retry-btn">🔄 Retry</button>
+        </div>
+
+        <section id="currentWeather" class="card primary-card fade-in">
+            <div class="card-header">
+                <h2>📍 <span id="cityName" class="skeleton-text">City Name</span></h2>
+                <p class="local-time">🕒 Time: <span id="localTime" class="skeleton-text">--:--</span></p>
+            </div>
+            
+            <div class="weather-details-grid">
+                <div class="detail-item temp-highlight">
+                    <p>🌡️ Temperature</p>
+                    <h3><span id="temp" class="skeleton-text">--</span>°C</h3>
+                </div>
+                <div class="detail-item">
+                    <p>☁️ Status</p>
+                    <h3><span id="desc" class="skeleton-text">--</span></h3>
+                </div>
+                <div class="detail-item">
+                    <p>💧 Humidity</p>
+                    <h3><span id="humidity" class="skeleton-text">--</span>%</h3>
+                </div>
+                <div class="detail-item">
+                    <p>💨 Wind Speed</p>
+                    <h3><span id="wind" class="skeleton-text">--</span> km/h</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="forecast-section fade-in">
+            <h3>📅 7-Day Forecast</h3>
+            <div id="forecastRow" class="forecast-container">
+                </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
